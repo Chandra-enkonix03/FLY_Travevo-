@@ -647,7 +647,7 @@ searchBtn.addEventListener("click", async function(e) {
     resultDiv.innerHTML = `<div class="text-center col-12 my-5"><h5 class="shimmer-text">Analyzing Live Flight Data Indexes...</h5></div>`;
 
     try {
-        const response = await fetch("https://api.flightapi.io/schedule/v2/6a16dfd3fc34b6626e99595f?mode=dep&iata=HYD&year=2026&month=5&day=27&page=4");
+        const response = await fetch("https://api.flightapi.io/schedule/v2/6a19a6365d15e962a0c931c0?mode=dep&iata=HYD&year=2026&month=5&day=29&page=4");
         const jsonResponse = await response.json();
 
         const datasetOriginCity = jsonResponse.data?.header?.departureAirport?.city?.toLowerCase() || "hyderabad";
