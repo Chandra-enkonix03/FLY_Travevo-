@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLY Travevo | Premium Flight Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brand-dark: #090d16;
+            --brand-surface: #ffffff;
+            --brand-primary: #2563eb;
+            --brand-primary-glow: rgba(37, 99, 235, 0.15);
+            --bg-main: #fcfdfe;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --luxury-shadow: 0 20px 40px rgba(15, 23, 42, 0.04);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+       body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+    letter-spacing: -0.02em;
+
+    background-image:
+        linear-gradient(rgba(9, 13, 22, 0.65), rgba(9, 13, 22, 0.65)),
+        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1920&auto=format&fit=crop');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition-smooth);
+        }
+        
+        .navbar-brand {
+            transition: var(--transition-smooth);
+        }
+        .navbar-brand:hover {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+        .navbar-brand h1 {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--brand-dark);
+            letter-spacing: -1px;
+        }
+
+        .nav-link-custom {
+            color: var(--text-muted) !important;
+            font-size: 0.95rem !important;
+            font-weight: 600;
+            position: relative;
+            padding: 6px 4px !important;
+            transition: var(--transition-smooth);
+        }
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--brand-primary);
+            transition: var(--transition-smooth);
+        }
+        .nav-link-custom:hover {
+            color: var(--brand-dark) !important;
+        }
+        .nav-link-custom:hover::after {
+            width: 100%;
+        }
+
+        .btn-signup-premium {
+            color: var(--brand-dark) !important;
+            border: 1.5px solid var(--brand-dark) !important;
+            background: transparent;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            box-shadow: 0 0 0 0 transparent;
+            transition: var(--transition-smooth) !important;
+        }
+        .btn-signup-premium:hover {
+            background: var(--brand-dark) !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+        }
+
+        .hero-split-section {
+            min-height: calc(100vh - 86px);
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .editorial-heading {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.05;
+            color: var(--brand-dark);
+            letter-spacing: -2.5px;
+        }
+
+        .card-booking {
+            background: var(--brand-surface);
+            border-radius: 28px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: var(--luxury-shadow);
+            transition: var(--transition-smooth);
+        }
+        .card-booking:hover {
+            box-shadow: 0 30px 60px rgba(15, 23, 42, 0.06);
+            border-color: rgba(203, 213, 225, 0.8);
+        }
+
+        .form-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control, .form-select {
+            background: #f8fafc;
+            border: 1.5px solid #f1f5f9;
+            color: var(--text-main) !important;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+        .form-control:hover, .form-select:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        .form-control:focus, .form-select:focus {
+            background: #ffffff;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 5px var(--brand-primary-glow);
+            transform: translateY(-1px);
+        }
+
+        .btn-search-premium {
+            background: var(--brand-dark);
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 14px;
+            padding: 16px 32px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+            transition: var(--transition-smooth);
+        }
+        .btn-search-premium:hover {
+            background: var(--brand-primary);
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+        }
+        .btn-search-premium:active {
+            transform: translateY(-1px);
+        }
+
+        .step-timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 1.2rem;
+        }
+        .step-node {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+        .step-node.active {
+            color: var(--brand-primary);
+        }
+
+        .flight-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+            transition: var(--transition-smooth);
+        }
+        .flight-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 35px rgba(15, 23, 42, 0.07);
+            border-color: var(--brand-primary);
+        }
+
+        .btn-book-now {
+            background: #f1f5f9;
+            color: var(--brand-dark);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+        .btn-book-now:hover {
+            background: var(--brand-dark);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(15, 23, 42, 0.1);
+        }
+
+        .summary-badge {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+        .summary-badge:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .payment-method-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px 22px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .payment-method-card:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.03);
+        }
+        .payment-method-card.active {
+            border-color: var(--brand-primary);
+            background: rgba(37, 99, 235, 0.02);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .ticket-receipt-card {
+            background: #ffffff;
+            border-radius: 26px;
+            color: var(--brand-dark);
+            border: 1px solid #0f172a;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.08);
+            transition: var(--transition-smooth);
+        }
+        .ticket-receipt-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 35px 60px rgba(15, 23, 42, 0.12);
+        }
+        .ticket-header {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 28px;
+        }
+        .ticket-cutout-line {
+            border-top: 2px dashed #cbd5e1;
+            position: relative;
+            margin: 28px 0;
+        }
+        .ticket-cutout-line::before, .ticket-cutout-line::after {
+            content: '';
+            position: absolute;
+            top: -13px;
+            width: 26px;
+            height: 26px;
+            background: var(--bg-main);
+            border: 1px solid #0f172a;
+            border-radius: 50%;
+            transition: var(--transition-smooth);
+        }
+        .ticket-cutout-line::before { left: -43px; }
+        .ticket-cutout-line::after { right: -43px; }
+
+        .btn-link-interactive {
+            transition: var(--transition-smooth);
+            font-weight: 700;
+        }
+        .btn-link-interactive:hover {
+            color: var(--brand-primary) !important;
+            transform: translateX(-3px);
+        }
+
+        .fade-transition {
+            opacity: 1;
+            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .shimmer-text {
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(0.99); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light navbar-custom sticky-top py-3">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#" onclick="window.location.reload();">
+      <svg class="me-2 text-primary" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3.5c-.5-.5-2.5 0-4 1.5L13.5 8.5 5.3 6.7c-.9-.2-1.8.3-2 1.2-.2.9.3 1.8 1.2 2l8 3.5-3.5 3.5-3.1-1.2c-.6-.2-1.2.1-1.4.7l-.5 1.5 3.1 1.2 1.2 3.1.5.4c.6.2 1.2-.4.9-1l-1.2-3.1 3.5-3.5 3.5 8c.2.9 1.1 1.4 2 1.2.9-.2 1.4-1.1 1.2-2Z"/></svg>
+      <h1 class="m-0">FLY Travevo</h1>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-4 align-items-center"> 
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#" onclick="window.location.reload();">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#login">Login</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-signup-premium px-4 py-2 rounded-pill" href="#signup">SignUp</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-split-section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      
+      <div class="col-xl-5 col-lg-6" id="editorialTextColumn">
+        <div id="pageHeader">
+          <h1 class="editorial-heading">Discover Premium Journey</h1>
+          <p class="lead mt-4 text-muted fs-5 lh-base">
+            Track dynamic operational flight schedules natively matching micro-datasets around global sectors seamlessly.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-xl-7 col-lg-6">
+        <div id="bookingModuleContainer" class="card card-booking p-4 p-md-5 fade-transition">
+          
+          <div id="searchFormLayout">
+            <div class="step-timeline">
+                <span class="step-node active">01 Search</span>
+                <span class="step-node">02 Passengers</span>
+                <span class="step-node">03 Settlement</span>
+            </div>
+            <form class="row g-4">
+              <div class="col-sm-6">
+                <label class="form-label">From</label>
+                <input type="text" id="fromCity" class="form-control" placeholder="Departure Hub Location" value="Hyderabad">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">To</label>
+                <input type="text" id="toCity" class="form-control" placeholder="e.g. Delhi, Mumbai, Bengaluru">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Departure Date</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Return Date</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Passengers</label>
+                <select id="passengersSelect" class="form-select">
+                  <option selected value="Any">Select Passengers (Any)</option>
+                  <option value="1">1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4">4 Passengers</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Cabin Tier Class</label>
+                <select id="classSelect" class="form-select">
+                  <option selected value="Any">Select Class (Any)</option>
+                  <option value="Economy">Economy Class</option>
+                  <option value="Business">Business Class</option>
+                </select>
+              </div>
+              <div class="col-12 pt-2">
+                <button id="searchBtn" class="btn btn-search-premium w-100 py-3">Search Route Indices</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="checkoutFormLayout" class="d-none">
+            <div class="step-timeline">
+                <span class="step-node text-success">✓ Search</span>
+                <span class="step-node active">02 Passengers</span>
+                <span class="step-node">03 Settlement</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold m-0 text-dark">Traveler Documentation</h4>
+                <button id="backToResultsBtn" class="btn btn-link btn-link-interactive text-decoration-none text-muted p-0 small">← Modify Flight</button>
+            </div>
+            <div id="selectedFlightSummary" class="summary-badge mb-4"></div>
+            <form id="passengerDataForm" class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label">First Name (As per Passport)</label>
+                    <input type="text" id="passFirstName" class="form-control" required placeholder="John">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Last Name / Surname</label>
+                    <input type="text" id="passLastName" class="form-control" required placeholder="Doe">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="passEmail" class="form-control" required placeholder="johndoe@example.com">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone Contact Number</label>
+                    <input type="tel" class="form-control" required placeholder="+91 98765 43210">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Passport Number ID</label>
+                    <input type="text" class="form-control" placeholder="Optional for Domestic">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Catering Preference</label>
+                    <select id="passMeal" class="form-select">
+                        <option selected>Standard Continental Meal</option>
+                        <option>Vegetarian Hindu Meal</option>
+                        <option>Asian Vegetarian Meal</option>
+                        <option>Diabetic Friendly Meal</option>
+                        <option>No Meal Preference</option>
+                    </select>
+                </div>
+                <div class="col-12 pt-2">
+                    <button type="submit" class="btn btn-search-premium w-100 py-3">Proceed to Gateway Payment</button>
+                </div>
+            </form>
+          </div>
+
+          <div id="paymentFormLayout" class="d-none">
+            <div class="step-timeline">
+                <span class="step-node text-success">✓ Search</span>
+                <span class="step-node text-success">✓ Passengers</span>
+                <span class="step-node active">03 Secure Settlement</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold m-0 text-dark">Secure Gateway Settlement</h4>
+                <button id="backToPassengerBtn" class="btn btn-link btn-link-interactive text-decoration-none text-muted p-0 small">← Profile Dossier</button>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-5 d-flex flex-column gap-3">
+                    <div id="cardPayBtn" class="payment-method-card active" onclick="switchPaymentView('cardPayment')">
+                        <h6 class="fw-bold mb-1">💳 Credit / Debit Card</h6>
+                        <span class="text-muted d-block small" style="font-size:0.75rem;">Visa, MasterCard, Amex system profiles</span>
+                    </div>
+                    <div id="upiPayBtn" class="payment-method-card" onclick="switchPaymentView('upiPayment')">
+                        <h6 class="fw-bold mb-1">📱 UPI Smart Transfer</h6>
+                        <span class="text-muted d-block small" style="font-size:0.75rem;">Instant Virtual Verification Routing</span>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div id="cardPaymentLayout" class="p-4 bg-light rounded-4 border">
+                        <form id="cardPaymentForm" class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Cardholder Full Legal Name</label>
+                                <input type="text" class="form-control bg-white" required placeholder="John Doe">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Credit Card Token Number</label>
+                                <input type="text" class="form-control bg-white" required placeholder="4321 0000 0000 8901" maxlength="19">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="text" class="form-control bg-white" required placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Security CVV Code</label>
+                                <input type="password" class="form-control bg-white" required placeholder="•••" maxlength="3">
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn btn-search-premium w-100 py-3">Authorize Clear Transaction</button>
+                            </div>
+                        </form>
+                    </div>
+                   div id="upiPaymentLayout" class="d-none p-4 bg-light rounded-4 border text-center">
+    <h6 class="fw-bold mb-3">Dynamic Terminal QR Intercept</h6>
+    
+    <div class="bg-white p-3 d-inline-block rounded-4 border mb-3 shadow-sm" 
+         style="transition: transform 0.3s ease; cursor: pointer;"
+         onmouseover="this.style.transform='scale(1.03)'" 
+         onmouseout="this.style.transform='scale(1)'">
+        
+        <div style="width: 140px; height: 140px; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+            <span class="text-muted small">QR Code</span>
+        </div>
+    </div>
+</div>
+                        <p class="text-muted small mb-3">Or authorize via Virtual Payment Address (VPA)</p>
+                        <form id="upiPaymentForm" class="row g-3 justify-content-center">
+                            <div class="col-12">
+                                <input type="text" class="form-control text-center bg-white" required placeholder="username@upi">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-search-premium w-100 py-3">Verify & Request Collect</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+          </div>
+
+          <div id="confirmationLayout" class="d-none">
+             <div class="text-center mb-4">
+                 <div class="bg-success text-white d-inline-block rounded-circle px-3 py-2 fs-4 fw-bold mb-3 shadow-sm">✓</div>
+                 <h4 class="fw-bold text-primary">Transaction Successfully Authorized</h4>
+                 <p class="text-muted small">Downstream flight ticket allocation matrix completed cleanly.</p>
+             </div>
+             <div class="ticket-receipt-card mx-auto">
+                 <div class="ticket-header d-flex justify-content-between align-items-center">
+                     <div>
+                         <h5 id="confAirline" class="fw-bold m-0 text-uppercase tracking-wider">Airline</h5>
+                         <span class="small opacity-75" style="font-size:0.75rem;">Digital Receipt Token</span>
+                     </div>
+                     <div class="text-end">
+                         <span class="d-block opacity-75 small" style="font-size:0.75rem;">PNR REFERENCE LOG</span>
+                         <h5 id="confPnr" class="fw-bold m-0 text-warning">FLYT1347</h5>
+                     </div>
+                 </div>
+                 <div class="p-4 bg-white">
+                     <div class="row g-3 text-dark mb-2">
+                         <div class="col-12">
+                             <span class="text-muted d-block small text-uppercase mb-1" style="font-size:0.7rem; font-weight:800; letter-spacing:0.5px;">Traveler Legal Credentials Record</span>
+                             <h6 id="confName" class="fw-bold m-0">JOHN DOE</h6>
+                         </div>
+                         <div class="col-6">
+                             <span class="text-muted d-block small text-uppercase mb-1" style="font-size:0.7rem; font-weight:800; letter-spacing:0.5px;">Cabin Tier Class</span>
+                             <h6 id="confClass" class="fw-bold m-0">Economy</h6>
+                         </div>
+                         <div class="col-6">
+                             <span class="text-muted d-block small text-uppercase mb-1" style="font-size:0.7rem; font-weight:800; letter-spacing:0.5px;">Flight Vector Code</span>
+                             <h6 id="confCode" class="fw-bold m-0">6E-944</h6>
+                         </div>
+                         <div class="col-5">
+                             <span class="text-muted d-block small text-uppercase mb-1" style="font-size:0.7rem; font-weight:800; letter-spacing:0.5px;">Origin Hub</span>
+                             <h5 class="fw-bold text-dark m-0">HYD</h5>
+                         </div>
+                         <div class="col-2 text-center align-self-center text-muted fs-4">&rarr;</div>
+                         <div class="col-5 text-end">
+                             <span class="text-muted d-block small text-uppercase mb-1" style="font-size:0.7rem; font-weight:800; letter-spacing:0.5px;">Destination Hub</span>
+                             <h5 id="confDest" class="fw-bold text-primary m-0">DEL</h5>
+                         </div>
+                     </div>
+                     <div class="ticket-cutout-line"></div>
+                     <div class="row text-dark small pt-1 text-center bg-light p-3 rounded-4 g-2">
+                         <div class="col-4 border-end">
+                             <span class="text-muted d-block text-uppercase mb-1" style="font-size:0.65rem; font-weight:700;">Departure</span>
+                             <strong id="confTime" class="small text-dark">08:30 PM</strong>
+                         </div>
+                         <div class="col-4 border-end">
+                             <span class="text-muted d-block text-uppercase mb-1" style="font-size:0.65rem; font-weight:700;">Gate Terminal</span>
+                             <strong class="small text-dark">T3 - 14B</strong>
+                         </div>
+                         <div class="col-4">
+                             <span class="text-muted d-block text-uppercase mb-1" style="font-size:0.65rem; font-weight:700;">Seat Index</span>
+                             <strong id="confSeat" class="small text-dark">12F</strong>
+                         </div>
+                     </div>
+                 </div>
+              </div>
+              <div class="text-center mt-4">
+                 <button class="btn btn-outline-dark btn-sm rounded-pill px-4 py-2 fw-bold" onclick="window.location.reload();">Return to Main Dashboard</button>
+              </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div id="flightResults" class="row g-4 mt-5"></div>
+
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const searchBtn = document.getElementById("searchBtn");
+const resultDiv = document.getElementById("flightResults");
+const bookingModuleContainer = document.getElementById("bookingModuleContainer");
+const searchFormLayout = document.getElementById("searchFormLayout");
+const checkoutFormLayout = document.getElementById("checkoutFormLayout");
+const paymentFormLayout = document.getElementById("paymentFormLayout");
+const confirmationLayout = document.getElementById("confirmationLayout");
+
+const backToResultsBtn = document.getElementById("backToResultsBtn");
+const backToPassengerBtn = document.getElementById("backToPassengerBtn");
+const editorialTextColumn = document.getElementById("editorialTextColumn");
+
+let globalFetchedFlights = []; 
+let activeSelectedFlightData = {};
+
+searchBtn.addEventListener("click", async function(e) {
+    e.preventDefault();
+
+    const fromInput = document.getElementById("fromCity").value.trim().toLowerCase();
+    const toInput = document.getElementById("toCity").value.trim().toLowerCase();
+    const passengersInput = document.getElementById("passengersSelect").value;
+    const travelClassInput = document.getElementById("classSelect").value;
+    
+    if (!fromInput || !toInput) {
+        resultDiv.innerHTML = `
+            <div class="col-12 text-center text-dark mt-4">
+                <div class="p-3 rounded-4 bg-white border border-warning d-inline-block shadow-sm">
+                     <h6 class="m-0 text-dark fw-bold">⚠️ Missing parameters. Please complete structural origin & target fields.</h6>
+                </div>
+            </div>`;
+        return;
+    }
+
+    resultDiv.innerHTML = `<div class="text-center col-12 my-5"><h5 class="shimmer-text">Analyzing Live Flight Data Indexes...</h5></div>`;
+
+    try {
+        const response = await fetch("https://api.flightapi.io/schedule/v2/6a19a6365d15e962a0c931c0?mode=dep&iata=HYD&year=2026&month=5&day=29&page=4");
+        const jsonResponse = await response.json();
+
+        const datasetOriginCity = jsonResponse.data?.header?.departureAirport?.city?.toLowerCase() || "hyderabad";
+        const datasetOriginIata = jsonResponse.data?.header?.departureAirport?.fs?.toLowerCase() || "hyd";
+
+        if (fromInput !== datasetOriginCity && fromInput !== datasetOriginIata) {
+            resultDiv.innerHTML = `
+                <div class="col-12 text-center mt-4">
+                    <div class="card card-booking p-4 d-inline-block text-start bg-white" style="max-width: 450px;">
+                        <h5 class="text-dark fw-bold mb-2">Origin Code Context Unserviced</h5>
+                        <p class="text-muted small m-0">This active pipeline deployment targets schedules specifically departing out of <strong>Hyderabad (HYD)</strong> sector terminals.</p>
+                    </div>
+                </div>`;
+            return;
+        }
+
+        globalFetchedFlights = jsonResponse.data?.flights || [];
+
+        const filteredFlights = globalFetchedFlights.filter(flight => {
+            return flight.airport?.city?.toLowerCase() === toInput || 
+                   flight.airport?.fs?.toLowerCase() === toInput;
+        });
+
+        resultDiv.innerHTML = "";
+
+        if (filteredFlights.length === 0) {
+            resultDiv.innerHTML = `
+                <div class="col-12 text-center mt-4">
+                     <div class="card card-booking p-4 d-inline-block text-start bg-white">
+                        <h5 class="text-danger fw-bold mb-2">Destination Unreachable</h5>
+                        <p class="text-muted small m-0">No automated departure records map tracking targeting that sector matrix routing index today.</p>
+                     </div>
+                </div>`;
+            return;
+        }
+
+        filteredFlights.forEach((flight, index) => {
+            const displayClass = travelClassInput === "Any" ? (Math.random() > 0.35 ? "Economy" : "Business") : travelClassInput;
+            const displayPassengers = passengersInput === "Any" ? Math.floor(Math.random() * 4) + 1 : passengersInput;
+            const simulatedPrice = displayClass === "Business" ? "₹16,400" : "₹4,800";
+            const flightCodeStr = `${flight.carrier?.fs || '6E'}-${flight.carrier?.flightNumber || '101'}`;
+
+            resultDiv.innerHTML += `
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card flight-card p-4 shadow-sm border">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="text-dark fw-bold mb-0">${flight.carrier?.name || 'Airline'}</h5>
+                        <span class="badge ${displayClass === 'Business' ? 'bg-dark text-white' : 'bg-light text-dark border'} px-3 py-2 rounded-3 small fw-bold" style="font-size:0.75rem;">${displayClass}</span>
+                    </div>
+                    
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="fw-bold text-dark fs-4">HYD</span>
+                        <span class="text-muted mx-3 fs-4">&rarr;</span>
+                        <span class="fw-bold text-primary fs-4">${(flight.airport?.fs || 'DEST').toUpperCase()}</span>
+                    </div>
+                    
+                    <div class="row g-2 mb-3 bg-light p-2.5 rounded-3 text-center" style="font-size: 0.85rem;">
+                        <div class="col-6 border-end">
+                            <span class="text-muted d-block small mb-1" style="font-size:0.7rem; font-weight:700;">DEPARTURE</span>
+                            <strong class="text-dark">${flight.departureTime?.timeAMPM || 'N/A'}</strong>
+                        </div>
+                        <div class="col-6">
+                            <span class="text-muted d-block small mb-1" style="font-size:0.7rem; font-weight:700;">ARRIVAL</span>
+                            <strong class="text-dark">${flight.arrivalTime?.timeAMPM || 'N/A'}</strong>
+                        </div>
+                    </div>
+
+                    <p class="mb-1 text-muted small" style="font-size:0.8rem;"><strong>Sector Hub:</strong> ${flight.airport?.city || 'Unknown'}</p>
+                    <p class="mb-3 text-muted small" style="font-size:0.8rem;"><strong>Transit Index:</strong> ${flightCodeStr}</p>
+                    
+                    ${flight.operatedBy ? `<div class="mt-2 alert alert-secondary py-1 px-2 border-0 mb-3" style="font-size:0.75rem;">ℹ️ ${flight.operatedBy}</div>` : ''}
+                    
+                    <hr class="my-3 opacity-50">
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted d-block" style="font-size:0.7rem; font-weight:700;">EST FARE</span>
+                            <h4 class="text-dark fw-bold m-0">${simulatedPrice}</h4>
+                        </div>
+                        <button class="btn btn-book-now px-4 py-2.5 shadow-sm" onclick="initializeCheckout('${flight.carrier?.name.replace(/'/g, "\\'")}', '${flight.airport?.city.replace(/'/g, "\\'")}', '${flight.airport?.fs}', '${flight.departureTime?.timeAMPM}', '${simulatedPrice}', '${displayClass}', '${displayPassengers}', '${flightCodeStr}')">Select Option</button>
+                    </div>
+                </div>
+            </div>`;
+        });
+
+    } catch (error) {
+        console.error("Critical Runtime System Catch:", error);
+        resultDiv.innerHTML = `
+            <div class="col-12 text-center text-danger mt-4">
+                <div class="p-3 rounded-4 bg-white border border-danger d-inline-block shadow-sm">
+                    <h6 class="m-0 text-dark fw-bold">Network Sync Failure. API connection failed to parse dynamic stream parameters.</h6>
+                </div>
+            </div>`;
+    }
+});
+
+function initializeCheckout(airline, city, code, time, price, travelClass, passengers, flightCode) {
+    activeSelectedFlightData = { airline, city, code, time, price, travelClass, passengers, flightCode };
+
+    bookingModuleContainer.classList.add('fade-out');
+    setTimeout(() => {
+        editorialTextColumn.classList.add('d-none');
+        searchFormLayout.classList.add('d-none');
+        resultDiv.classList.add('d-none');
+        checkoutFormLayout.classList.remove('d-none');
+
+        document.getElementById("selectedFlightSummary").innerHTML = `
+            <div class="row g-3">
+                <div class="col-sm-6 col-md-3"><strong>Carrier Vector:</strong><br><span class="text-primary fw-bold">${airline}</span></div>
+                <div class="col-sm-6 col-md-3"><strong>Sector Track:</strong><br>HYD &rarr; ${code.toUpperCase()} (${city})</div>
+                <div class="col-sm-6 col-md-3"><strong>Allocation Block:</strong><br>${time} | ${travelClass}</div>
+                <div class="col-sm-6 col-md-3 text-md-end"><strong>Gross Aggregate (${passengers} Pax):</strong><br><span class="text-dark fw-bold fs-5">${price}</span></div>
+            </div>
+        `;
+
+        bookingModuleContainer.classList.remove('fade-out');
+    }, 250);
+}
+
+document.getElementById('passengerDataForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    bookingModuleContainer.classList.add('fade-out');
+    setTimeout(() => {
+        checkoutFormLayout.classList.add('d-none');
+        paymentFormLayout.classList.remove('d-none');
+        bookingModuleContainer.classList.remove('fade-out');
+    }, 250);
+});
+
+function switchPaymentView(viewType) {
+    const cardBtn = document.getElementById('cardPayBtn');
+    const upiBtn = document.getElementById('upiPayBtn');
+    
+    cardBtn.classList.remove('active');
+    upiBtn.classList.remove('active');
+
+    if (viewType === 'cardPayment') {
+        cardBtn.classList.add('active');
+        document.getElementById('cardPaymentLayout').classList.remove('d-none');
+        document.getElementById('upiPaymentLayout').classList.add('d-none');
+    } else {
+        upiBtn.classList.add('active');
+        document.getElementById('cardPaymentLayout').classList.add('d-none');
+        document.getElementById('upiPaymentLayout').classList.remove('d-none');
+    }
+}
+
+document.getElementById('cardPaymentForm').addEventListener('submit', handleFinalConfirmation);
+document.getElementById('upiPaymentForm').addEventListener('submit', handleFinalConfirmation);
+
+function handleFinalConfirmation(e) {
+    e.preventDefault();
+
+    const firstName = document.getElementById('passFirstName').value.trim();
+    const lastName = document.getElementById('passLastName').value.trim();
+    
+    bookingModuleContainer.classList.add('fade-out');
+    setTimeout(() => {
+        paymentFormLayout.classList.add('d-none');
+        confirmationLayout.classList.remove('d-none');
+
+        document.getElementById('confAirline').innerText = activeSelectedFlightData.airline;
+        document.getElementById('confName').innerText = `${firstName} ${lastName}`.toUpperCase();
+        document.getElementById('confClass').innerText = activeSelectedFlightData.travelClass;
+        document.getElementById('confCode').innerText = activeSelectedFlightData.flightCode;
+        document.getElementById('confDest').innerText = `${activeSelectedFlightData.code.toUpperCase()} (${activeSelectedFlightData.city})`;
+        document.getElementById('confTime').innerText = activeSelectedFlightData.time;
+        
+        document.getElementById('confPnr').innerText = 'FLYT' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('confSeat').innerText = Math.floor(1 + Math.random() * 30) + ['A','B','C','D','E','F'][Math.floor(Math.random() * 6)];
+
+        bookingModuleContainer.classList.remove('fade-out');
+    }, 250);
+}
+
+backToResultsBtn.addEventListener("click", function() {
+    bookingModuleContainer.classList.add('fade-out');
+    setTimeout(() => {
+        editorialTextColumn.classList.remove('d-none');
+        checkoutFormLayout.classList.add('d-none');
+        searchFormLayout.classList.remove('d-none');
+        resultDiv.classList.remove('d-none');
+        bookingModuleContainer.classList.remove('fade-out');
+    }, 250);
+});
+
+backToPassengerBtn.addEventListener("click", function() {
+    bookingModuleContainer.classList.add('fade-out');
+    setTimeout(() => {
+        paymentFormLayout.classList.add('d-none');
+        checkoutFormLayout.classList.remove('d-none');
+        bookingModuleContainer.classList.remove('fade-out');
+    }, 250);
+});
+</script> 
+</body>
+</html>
